@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovatech - Premium Web Development Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* hamburger */
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .hamburger{
+      width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);display:none;align-items:center;justify-content:center;background:transparent;cursor:pointer;
+    }
+    .hamburger .lines{display:block;position:relative;width:18px;height:12px}
+    .hamburger .lines span{position:absolute;left:0;right:0;height:2px;background:#0a0505;display:block;border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
+    .hamburger .lines span:nth-child(1){top:0}
+    .hamburger .lines span:nth-child(2){top:5px}
+    .hamburger .lines span:nth-child(3){top:10px}
+    .hamburger.open .lines span:nth-child(1){transform: translateY(5px) rotate(45deg)}
+    .hamburger.open .lines span:nth-child(2){opacity:0}
+    .hamburger.open .lines span:nth-child(3){transform: translateY(-5px) rotate(-45deg)}
+
+    /* mobile drawer */
+    .mobile-drawer{
+      position:fixed;right:-100%;top:0;height:100vh;width:84%;max-width:360px;background:var(--panel);box-shadow:-30px 0 80px rgba(0,0,0,0.75);z-index:1600;padding:22px;transition:right .42s var(--ease);
+      transform:translateZ(0);
+    }
+    .mobile-drawer.open{right:0}
+    .mobile-drawer nav{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+    .mobile-drawer a{padding:12px 10px;border-radius:10px;font-weight:800;color:#030202}
+    .mobile-drawer .drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1500;opacity:0;pointer-events:none;transition:opacity .28s}
+    .drawer-overlay.open{opacity:1;pointer-events:auto}
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #e74c3c;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #070e66 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: slideInUp 1.2s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #333;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #f9f9f9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            line-height: 1.8;
+            color: #555;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #17145d 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .highlight-box h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        /* Mission & Vision */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .mission-card, .vision-card {
+            background: linear-gradient(135deg, #667eea 0%, #111c48 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Technologies Section */
+        .technologies {
+            background-color: #f9f9f9;
+        }
+
+        .tech-intro {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .tech-item {
+            background: rgb(6, 6, 6);
+            color: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #120f4b 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .tech-item h4 {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        /* What We Do Section */
+        .what-we-do {
+            background: linear-gradient(135deg, #667eea 0%, #000000 100%);
+            color: white;
+        }
+
+        .what-we-do .section-title {
+            color: white;
+        }
+
+        .what-we-do .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .what-we-do-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .what-we-do-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .what-we-do-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        .what-we-do-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background-color: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: linear-gradient(135deg, #667eea 0%, #200e4b 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .portfolio-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background-color: #f9f9f9;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #1c1156 100%);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #141245 100%);
+        }
+
+        .faq-answer {
+            padding: 25px;
+            color: #555;
+            display: none;
+            background-color: #fafafa;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-toggle {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* CTA Section */
+        .contact-cta {
+            background: linear-gradient(135deg, #667eea 0%, #0c0d47 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .contact-cta p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #e74c3c;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: #e74c3c;
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 30px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* responsive tweaks */
+    @media (max-width:980px){
+      .hero-inner{margin-left:28px}
+      .product-media{height:180px}
+      .parallax{display:none}
+      nav ul{display:none}
+      .hamburger{display:inline-flex}
+      .lookbook{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      header{padding:0 12px}
+      .nav-inner{padding:0}
+      .brand{font-size:16px}
+      .hero-inner{margin-left:18px}
+      .hero h1{font-size:34px}
+      .products{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+      .mobile-drawer{width:92%}
+      .lookbook{grid-template-columns:repeat(1,1fr)}
+    }
+     /* small accessibility focus */
+    [tabindex]:focus{outline:3px solid rgba(255,255,255,0.08);outline-offset:3px}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Innovatech</a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Innovative Digital Experiences</h1>
+        <p>Innovatech is a premium web development agency building high-performance digital products with advanced interactions.</p>
+        <a href="contact.html" class="cta-button">Start a Project</a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Interactive Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <p>We create responsive, fast-loading websites that engage users and drive conversions. Our team uses cutting-edge technologies to build scalable solutions tailored to your business needs.</p>
+            </div>
+            <div class="service-card">
+                <h3>UI/UX Design</h3>
+                <p>Beautiful, intuitive designs that users love. We combine aesthetics with functionality to create interfaces that solve problems and exceed expectations.</p>
+            </div>
+            <div class="service-card">
+                <h3>Digital Strategy</h3>
+                <p>Strategic planning and consultation to align your digital goals with business objectives. We analyze market trends and provide actionable insights for growth.</p>
+            </div>
+            <div class="service-card">
+                <h3>E-Commerce Solutions</h3>
+                <p>Complete e-commerce platforms designed to increase sales and customer satisfaction. From payment integration to inventory management, we handle it all.</p>
+            </div>
+            <div class="service-card">
+                <h3>Web Performance</h3>
+                <p>Optimized websites that load in milliseconds. We ensure your site performs perfectly across all devices and networks.</p>
+            </div>
+            <div class="service-card">
+                <h3>Support & Maintenance</h3>
+                <p>Ongoing support to keep your digital products running smoothly. We provide updates, security patches, and continuous improvements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <p>Innovatech is a forward-thinking web development agency that specializes in creating transformative digital experiences. With over a decade of combined experience, our team of expert developers, designers, and strategists has helped hundreds of businesses establish a powerful online presence and achieve their digital goals.</p>
+
+            <p>We believe that great digital products aren't just about beautiful interfaces or clever code. They're about understanding the people who will use them, the problems they face, and creating solutions that make their lives better. Every project we undertake is approached with this philosophy at its core.</p>
+
+            <p>Our team is composed of passionate professionals who are constantly staying ahead of industry trends and technological advancements. We're not just following best practices; we're setting them. From AI-powered features to progressive web applications, we leverage the latest technologies to give our clients a competitive edge.</p>
+
+            <p>What sets Innovatech apart is our commitment to collaboration and transparency. We don't just build websites; we become an extension of your team. We communicate regularly, provide detailed progress reports, and ensure that you're involved in every decision-making process. Your success is our success, and we're dedicated to exceeding your expectations at every turn.</p>
+
+            <p>Throughout our journey, we've worked with startups, Fortune 500 companies, non-profits, and everything in between. Regardless of company size, we bring the same level of expertise, dedication, and innovation to each project. Our diverse portfolio demonstrates our ability to adapt to different industries, markets, and challenges.</p>
+
+            <p>We pride ourselves on understanding the business side of technology. It's not enough to create something technically impressive; it needs to drive business results. Whether it's increasing user engagement, boosting conversion rates, or improving customer satisfaction, we measure success by the impact we deliver to your bottom line.</p>
+
+            <p>Our agency culture is built on continuous learning and improvement. We invest in our team's development, encourage experimentation, and foster an environment where innovation thrives. This mindset directly translates to the quality of work we produce for our clients.</p>
+
+            <p>As technology continues to evolve at an unprecedented pace, we remain committed to helping our clients navigate the digital landscape. Whether you're looking to build a brand new digital product from scratch or transform your existing platform, Innovatech is your partner in creating experiences that matter.</p>
+
+            <p>The digital world is constantly changing, and we're here to help you not just keep up, but lead the way. Our proven methodologies, combined with our passion for innovation and client success, make us the ideal partner for your next project.</p>
+
+            <div class="highlight-box">
+                <p style="font-size: 18px; margin: 0;">"We don't just build websites. We create digital experiences that transform businesses and delight users."</p>
+            </div>
+
+            <p>At Innovatech, we're more than just an agency. We're your trusted partner in the digital revolution, committed to helping you achieve your most ambitious goals.</p>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="mission-vision">
+            <div class="mission-card">
+                <h3>Our Mission</h3>
+                <p>To empower businesses with innovative digital solutions that drive growth, enhance user experiences, and create lasting competitive advantages in the digital economy.</p>
+            </div>
+            <div class="vision-card">
+                <h3>Our Vision</h3>
+                <p>To be the most trusted and innovative web development partner, known for delivering exceptional digital products that transform industries and exceed client expectations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="technologies">
+        <h2 class="section-title">Technologies We Use</h2>
+        <div class="tech-intro">
+            <p>We leverage the most powerful and modern tools available to build robust, scalable, and maintainable digital solutions. Our tech stack is carefully chosen to ensure optimal performance and longevity for every project.</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <h4>HTML</h4>
+            </div>
+            <div class="tech-item">
+                <h4>CSS</h4>
+            </div>
+            <div class="tech-item">
+                <h4>JAVASCRIPT</h4>
+            </div>
+            <div class="tech-item">
+                <h4>Python</h4>
+            </div>
+            <div class="tech-item">
+                <h4>TAILWIND CSS</h4>
+            </div>
+            <div class="tech-item">
+                <h4>REACT NATIVE</h4>
+            </div>
+            <div class="tech-item">
+                <h4>Figma</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section id="services-detail" class="what-we-do">
+        <h2 class="section-title">What We Do</h2>
+        <p class="section-subtitle">Our comprehensive range of services designed to solve your digital challenges</p>
+        <div class="what-we-do-grid">
+            <div class="what-we-do-card">
+                <h3>🎯 Custom Web Applications</h3>
+                <p>Tailored web applications built specifically for your business requirements, ensuring scalability and performance.</p>
+            </div>
+            <div class="what-we-do-card">
+                <h3>📱 Mobile-First Design</h3>
+                <p>Responsive designs that look perfect on any device. We prioritize mobile users without compromising desktop experience.</p>
+            </div>
+            <div class="what-we-do-card">
+                <h3>⚡ Performance Optimization</h3>
+                <p>Lightning-fast websites that keep users engaged. We optimize every aspect for maximum speed and efficiency.</p>
+            </div>
+            <div class="what-we-do-card">
+                <h3>🔐 Security First</h3>
+                <p>Enterprise-grade security measures to protect your data and your users. We follow industry best practices and compliance standards.</p>
+            </div>
+            <div class="what-we-do-card">
+                <h3>🔗 API Development</h3>
+                <p>Robust APIs that enable seamless integration with third-party services and create powerful ecosystem possibilities.</p>
+            </div>
+            <div class="what-we-do-card">
+                <h3>📊 Analytics & Insights</h3>
+                <p>Data-driven decision making with comprehensive analytics integration to track user behavior and optimize performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <h2 class="section-title">Our Portfolio</h2>
+        <p class="section-subtitle">Showcase of our recent projects and success stories</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <h3>E-Commerce Platform</h3>
+                <p>Built a full-featured e-commerce solution with 500K+ monthly visitors and $2M+ annual revenue.</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>SaaS Dashboard</h3>
+                <p>Developed an analytics dashboard for a leading fintech company serving 50K+ active users.</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>Healthcare Portal</h3>
+                <p>Created a secure patient management system for a healthcare network with HIPAA compliance.</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>Social Network</h3>
+                <p>Built a community platform handling 1M+ daily active users with real-time messaging features.</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>Travel Booking App</h3>
+                <p>Developed a travel platform with advanced search and booking capabilities processing $5M+ annually.</p>
+            </div>
+            <div class="portfolio-item">
+                <h3>AI Content Tool</h3>
+                <p>Created an AI-powered content generation tool with 100K+ users and growing rapidly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <span>What is the typical timeline for a web development project?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Project timelines vary based on complexity and requirements. A typical small to medium project takes 8-12 weeks. We provide detailed timelines during the discovery phase and maintain regular communication throughout the project to ensure transparency and meet deadlines.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you provide ongoing support after launch?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We offer comprehensive support packages including maintenance, security updates, bug fixes, and performance monitoring. We can also help with feature enhancements and scaling as your business grows.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is your development process?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our process includes discovery, planning, design, development, testing, and deployment. We follow Agile methodologies to ensure flexibility and regular client feedback. Each phase has clear deliverables and milestones.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How much does a web project cost?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Costs vary based on project scope, complexity, and requirements. Simple websites start from $5,000, while complex applications can range from $50,000 to $500,000+. We provide free consultations and detailed quotes after understanding your needs.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can you help with SEO and digital marketing?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We build SEO-friendly websites with proper structure, fast loading times, and mobile optimization. We can also recommend digital marketing strategies and partner with marketing specialists to maximize your online visibility.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do you ensure website security?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We implement industry-standard security practices including SSL certificates, secure authentication, input validation, regular security audits, and compliance with standards like GDPR and HIPAA. We also provide ongoing security monitoring and updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact" class="contact-cta">
+        <h2>Ready to Create Something Amazing?</h2>
+        <p>Let's work together to build innovative digital products that drive your business forward. Get in touch with our team today and let's discuss your vision.</p>
+        <a href="contact.html" class="cta-button">Contact Us</a>
+        <p style="margin-top: 20px; font-size: 14px; opacity: 0.9;">We typically respond to inquiries within 24 hours. Let's start your digital transformation journey.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Innovatech</h3>
+                    <p>We're a premium web development agency dedicated to creating high-performance digital products with innovative interactions that drive business growth.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">UI/UX Design</a></li>
+                        <li><a href="#services">E-Commerce Solutions</a></li>
+                        <li><a href="#services">Digital Strategy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📧 Email: innovatech449@gmail.com</p>
+                    <p>📞 Phone: +234 707 224-0810</p>
+                    <p>📍 Address: Ondo State, Nigeria.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                        <a href="#" title="Instagram">📷</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Innovatech. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
